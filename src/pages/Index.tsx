@@ -1,10 +1,17 @@
+import { useState } from "react";
 import { StatsCard } from "@/components/StatsCard";
 import { BookingCard } from "@/components/BookingCard";
 import { ObjectiveSection } from "@/components/ObjectiveSection";
-import { Train, TrendingUp, Users, IndianRupee } from "lucide-react";
+import { RevenueChart } from "@/components/RevenueChart";
+import { PopularRoutesChart } from "@/components/PopularRoutesChart";
+import { BookingFormDialog } from "@/components/BookingFormDialog";
+import { Button } from "@/components/ui/button";
+import { Train, TrendingUp, Users, IndianRupee, Plus, BarChart3 } from "lucide-react";
 import trainStationBg from "@/assets/train-station-bg.jpg";
 
 const Index = () => {
+  const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
+
   const stats = [
     { title: "Total Bookings", value: "12,456", icon: Train, trend: "+23.5% from last month", trendUp: true },
     { title: "Revenue Generated", value: "₹8.5M", icon: IndianRupee, trend: "+18.2% from last month", trendUp: true },
@@ -87,6 +94,19 @@ const Index = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-in fade-in slide-in-from-top-5 duration-700 delay-100">
             Real-time insights into train ticket bookings, revenue trends, and operational performance
           </p>
+          <div className="flex gap-3 justify-center pt-4 animate-in fade-in slide-in-from-top-6 duration-700 delay-200">
+            <Button 
+              onClick={() => setBookingDialogOpen(true)}
+              className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity shadow-[var(--shadow-elevated)]"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              New Booking
+            </Button>
+            <Button variant="outline" className="backdrop-blur-md bg-card/50">
+              <BarChart3 className="w-4 h-4 mr-2" />
+              View Reports
+            </Button>
+          </div>
         </header>
 
         {/* Stats Grid */}
@@ -99,6 +119,12 @@ const Index = () => {
         {/* Objective Section */}
         <section className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
           <ObjectiveSection {...objective} />
+        </section>
+
+        {/* Data Analysis Charts */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-350">
+          <RevenueChart />
+          <PopularRoutesChart />
         </section>
 
         {/* Bookings Section */}
@@ -114,6 +140,9 @@ const Index = () => {
           </div>
         </section>
       </div>
+
+      {/* Booking Form Dialog */}
+      <BookingFormDialog open={bookingDialogOpen} onOpenChange={setBookingDialogOpen} />
     </div>
   );
 };
